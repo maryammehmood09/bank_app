@@ -1,0 +1,342 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bank - My Information</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #aecfd2;
+            color: #222;
+        }
+
+        header {
+            background-color: #006b67;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        nav a {
+            color: rgb(238, 246, 246);
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #b9eee9;
+        }
+
+        .title {
+            text-align: center;
+            margin: 40px 0 30px;
+        }
+
+        .title h2 {
+            color: #006b67;
+            font-size: 32px;
+        }
+
+        .title p {
+            margin-top: 10px;
+            color: #666;
+        }
+
+        /* Information Boxes */
+
+        .info-container {
+            width: 85%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .info-box {
+            background-color: white;
+            border: 1px solid #c8dddd;
+            border-radius: 12px;
+            padding: 25px;
+            min-height: 160px;
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            border-color: #006b67;
+            transform: translateY(-5px);
+        }
+
+        .info-box h3 {
+            color: #006b67;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .info-box p {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222 !important;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        /* Button */
+
+        .button-area {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        button {
+            background-color: #006b67;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004f4c;
+        }
+
+        footer {
+            background-color: #006b67;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 50px;
+        }
+
+        /* Mobile */
+
+        @media(max-width: 800px) {
+            .info-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .info-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    
+    <header>
+        <h1>🤖 AI BANK</h1>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="transfer.html">Transfer</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="profile.html">Profile</a>
+            <a href="logout.html">Logout</a>
+        </nav>
+    </header>
+
+
+    <div class="title">
+
+        <h2>My Information</h2>
+
+        <p>View your personal and banking information</p>
+
+    </div>
+
+
+    <div class="info-container">
+
+        <!-- Box 1 -->
+
+        <div class="info-box">
+
+            <div class="icon">👤</div>
+
+            <h3>My Identity</h3>
+
+            <p>Full Name</p>
+
+            <p class="info-value">Maryam</p>
+
+        </div>
+
+
+        <!-- Box 2 -->
+
+        <div class="info-box">
+
+            <div class="icon">📧</div>
+
+            <h3>Email Address</h3>
+
+            <p>Gmail ID</p>
+
+            <p class="info-value">1234@gmail.com</p>
+
+        </div>
+
+
+        <!-- Box 3 -->
+
+        <div class="info-box">
+
+            <div class="icon">📱</div>
+
+            <h3>Phone Number</h3>
+
+            <p>Registered Number</p>
+
+            <p class="info-value">0300-1234567</p>
+
+        </div>
+
+
+        <!-- Box 4 -->
+
+        <div class="info-box">
+
+            <div class="icon">🏠</div>
+
+            <h3>Address</h3>
+
+            <p>Home Address</p>
+
+            <p class="info-value">lahore, Pakistan</p>
+
+        </div>
+
+
+        <!-- Box 5 -->
+
+        <div class="info-box">
+
+            <div class="icon">💳</div>
+
+            <h3>Account Type</h3>
+
+            <p>Bank Account</p>
+
+            <p class="info-value">AI Smart Account</p>
+
+        </div>
+
+
+        <!-- Box 6 -->
+
+        <div class="info-box">
+
+            <div class="icon">🔐</div>
+
+            <h3>Account Security</h3>
+
+            <p>Security Status</p>
+
+            <p class="info-value" id="security">Protected ✓</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="button-area">
+
+        <button onclick="checkSecurity()">
+            Check Security
+        </button>
+
+    </div>
+
+
+
+    <script>
+
+        function checkSecurity() {
+
+            document.getElementById("security").innerHTML =
+                "Account Secure ✓";
+
+            alert("Your AI Bank account is secure!");
+
+        }
+
+    </script>
+
+
+    <div class="dashboard">
+
+        <h2>Account Overview</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Balance</h3>
+             <br>   <p>Rs. 150,000</p></br>
+                <button>view</button>
+            </div>
+
+            <div class="card">
+                <h3>Monthly Income</h3>
+              <br>  <p>Rs. 80,000</p></br>
+                <button>view</button>
+            </div>
+
+            <div class="card">
+                <h3>Total Savings</h3>
+              <br>  <p>Rs. 115,000</p> </br>
+                <button>view</button>
+            </div>
+
+        </div>
+
+    </div><center><img src="images/img.26.jpg"></center>
+<footer>
+    🤖 © 2026 AI Bank | Smart Banking for Everyone
+</footer>
+
+    <script>
+
+        function showMessage() {
+
+            document.getElementById("message").innerHTML =
+            "Welcome to AI Bank! Your smart banking journey starts here.";
+
+        }
+
+    </script>
+
+</body>
+</html>

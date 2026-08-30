@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Bank - Transfer</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eef7f6;
+            color: #222;
+        }
+
+        /* Header */
+
+        header {
+            background-color: #006b67;
+            color: white;
+            padding: 20px 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav a {
+            color: rgb(226, 236, 237);
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #b8eee9;
+        }
+
+        /* Page Title */
+
+        .page-title {
+            text-align: center;
+            padding: 35px 0 25px;
+        }
+
+        .page-title h2 {
+            color: #006b67;
+            font-size: 34px;
+        }
+
+        .page-title p {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* Main */
+
+        .transfer-area {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+        }
+
+        /* Transfer Form */
+
+        .transfer-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #c8dddd;
+        }
+
+        .transfer-form h3 {
+            color: #006b67;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #b8cccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #006b67;
+        }
+
+        /* Send Button */
+
+        .send-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+
+            background-color: #006b67;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background-color: #004f4c;
+        }
+
+        /* Right Side */
+
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .summary {
+            background-color: #006b67;
+            color: white;
+            padding: 28px;
+            border-radius: 15px;
+        }
+
+        .summary h3 {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #4d9995;
+            padding: 13px 0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Quick Transfer */
+
+        .quick-transfer {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #c8dddd;
+        }
+
+        .quick-transfer h3 {
+            color: #006b67;
+            margin-bottom: 18px;
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .quick-buttons button {
+            padding: 12px;
+            background-color: #e2f3f1;
+            color: #006b67;
+            border: 1px solid #b9deda;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quick-buttons button:hover {
+            background-color: #cdeae7;
+        }
+
+        /* Security */
+
+        .security {
+            background-color: #fff;
+            border-left: 5px solid #006b67;
+            padding: 18px;
+            border-radius: 8px;
+            border-top: 1px solid #d5e5e4;
+            border-right: 1px solid #d5e5e4;
+            border-bottom: 1px solid #d5e5e4;
+        }
+
+        .security h4 {
+            color: #006b67;
+            margin-bottom: 7px;
+        }
+
+        .security p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: 45px;
+            background-color: #006b67;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 800px) {
+
+            .transfer-area {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>🤖AI BANK</h1>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="transfer.html">Transfer</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="profile.html">Profile</a>
+            <a href="logout.html">Logout</a>
+        </nav>
+    </header>
+
+
+    <!-- Title -->
+
+    <div class="page-title">
+
+        <h2>Money Transfer</h2>
+
+        <p>Send money quickly and securely with AI Bank</p>
+
+    </div>
+
+
+    <!-- Main Transfer Area -->
+
+    <div class="transfer-area">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="transfer-form">
+
+            <h3>Send Money</h3>
+
+
+            <div class="input-group">
+
+                <label>Receiver Name</label>
+
+                <input
+                    type="text"
+                    id="receiver"
+                    placeholder="Enter receiver name">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Account Number</label>
+
+                <input
+                    type="text"
+                    id="account"
+                    placeholder="Enter account number">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Transfer Method</label>
+
+                <select id="method">
+
+                    <option>Bank Account</option>
+                    <option>Mobile Wallet</option>
+                    <option>AI Bank Account</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Amount</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Purpose</label>
+
+                <input
+                    type="text"
+                    id="purpose"
+                    placeholder="e.g. Education, Shopping">
+
+            </div>
+
+
+            <button class="send-btn" onclick="sendMoney()">
+                Send Money
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-section">
+
+
+            <!-- Summary -->
+
+            <div class="summary">
+
+                <h3>Transfer Summary</h3>
+
+                <div class="summary-item">
+
+                    <span>Available Balance</span>
+
+                    <strong>Rs. 85,000</strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Transfer Fee</span>
+
+                    <strong>Rs. 0</strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Transfer Type</span>
+
+                    <strong>Instant</strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Status</span>
+
+                    <strong id="status">Ready</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Transfer -->
+
+            <div class="quick-transfer">
+
+                <h3>Quick Amount</h3>
+
+                <div class="quick-buttons">
+
+                    <button onclick="setAmount(1000)">
+                        Rs. 1,000
+                    </button>
+
+                    <button onclick="setAmount(5000)">
+                        Rs. 5,000
+                    </button>
+
+                    <button onclick="setAmount(10000)">
+                        Rs. 10,000
+                    </button>
+
+                    <button onclick="setAmount(25000)">
+                        Rs. 25,000
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Security -->
+
+            <div class="security">
+
+                <h4>🔐 AI Security Protection</h4>
+
+                <p>
+                    Your transfer is protected by AI Bank's
+                    secure transaction system.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+<footer>
+    🤖 © 2026 AI Bank | Smart Banking for Everyone
+</footer>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function setAmount(value) {
+
+            document.getElementById("amount").value = value;
+
+        }
+
+
+        function sendMoney() {
+
+            var receiver =
+                document.getElementById("receiver").value;
+
+            var account =
+                document.getElementById("account").value;
+
+            var amount =
+                document.getElementById("amount").value;
+
+            if (receiver == "" || account == "" || amount == "") {
+
+                alert("Please fill all required information.");
+
+                return;
+
+            }
+
+            document.getElementById("status").innerHTML =
+                "Processing...";
+
+            alert(
+                "Transfer request sent successfully!\n\n" +
+                "Receiver: " + receiver +
+                "\nAmount: Rs. " + amount
+            );
+
+            document.getElementById("status").innerHTML =
+                "Completed ✓";
+
+        }
+
+    </script>
+</body>
+</html>

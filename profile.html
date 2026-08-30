@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bank - Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eef7f6;
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            background-color: #00736f;
+            color: white;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #c9eeee;
+        }
+
+        /* Main */
+        .container {
+            width: 1100px;
+            max-width: 92%;
+            margin: 40px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            color: #00736f;
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #666;
+            font-size: 20px;
+        }
+
+        /* Layout */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 0.8fr;
+            gap: 35px;
+        }
+
+        /* Left Box */
+        .profile-box {
+            background-color: white;
+            border: 1px solid #c8dddd;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .profile-box h2 {
+            color: #00736f;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #d5e5e5;
+        }
+
+        .profile-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #dcefee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+        }
+
+        .profile-header h3 {
+            color: #00736f;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .profile-header p {
+            color: #666;
+        }
+
+        /* Information rows */
+        .info {
+            margin-bottom: 20px;
+        }
+
+        .info label {
+            display: block;
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .info input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #b9d2d2;
+            border-radius: 9px;
+            font-size: 16px;
+            background-color: #fafdfd;
+        }
+
+        /* Right Panel */
+        .account-summary {
+            background-color: #00736f;
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .account-summary h2 {
+            font-size: 27px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            font-size: 17px;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row strong {
+            color: white;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background-color: white;
+            border: 1px solid #c8dddd;
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .quick-actions h2 {
+            color: #00736f;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid #b9dddd;
+            border-radius: 9px;
+            background-color: #e1f2f1;
+            color: #00736f;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background-color: #cce9e7;
+        }
+
+        /* Button */
+        .save-btn {
+            margin-top: 5px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00736f;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background-color: #005b58;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        
+     <div class="logo">
+          <h1> 🤖 AI BANK</h1>
+        </div>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="transfer.html">Transfer</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="profile.html">Profile</a>
+            <a href="logout.html">Logout</a>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="title">
+            <h2>My Profile</h2>
+            <p>Manage your personal and banking information</p>
+        </div>
+
+
+        <div class="profile-layout">
+
+            <!-- LEFT SIDE -->
+            <div class="profile-box">
+
+                <h2>Personal Information</h2>
+
+                <div class="profile-header">
+
+                    <div class="profile-icon">
+                        👤
+                    </div>
+
+                    <div>
+                        <h3>Maryam</h3>
+                        <p>AI Bank Customer</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info">
+                    <label>Full Name</label>
+                    <input type="text" value="Maryam">
+                </div>
+
+                <div class="info">
+                    <label>Email Address</label>
+                    <input type="email" value="1234@gmail.com">
+                </div>
+
+                <div class="info">
+                    <label>Phone Number</label>
+                    <input type="text" value="+92 300 1234567">
+                </div>
+
+                <div class="info">
+                    <label>Customer ID</label>
+                    <input type="text" value="AI-2026-1024" readonly>
+                </div>
+
+                <button class="save-btn" onclick="saveProfile()">
+                    Save Changes
+                </button>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div>
+
+                <!-- Account Summary -->
+                <div class="account-summary">
+
+                    <h2>Account Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Account Type</span>
+                        <strong>Savings</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Account Number</span>
+                        <strong>**** 4582</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Account Status</span>
+                        <strong>Active ✓</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Available Balance</span>
+                        <strong>Rs. 85,000</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+
+                    <h2>Quick Settings</h2>
+
+                    <button class="action-btn" onclick="security()">
+                        🔐 Security Settings
+                    </button>
+
+                    <button class="action-btn" onclick="password()">
+                        🔑 Change Password
+                    </button>
+
+                    <button class="action-btn" onclick="notifications()">
+                        🔔 Notification Settings
+                    </button>
+
+                    <button class="action-btn" onclick="help()">
+                        💬 Help & Support
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<center><footer>
+    🤖 © 2026 AI Bank | Smart Banking for Everyone
+</footer></center>
+
+    <script>
+
+        function saveProfile() {
+            alert("Your profile has been updated successfully!");
+        }
+
+        function security() {
+            alert("Security settings opened.");
+        }
+
+        function password() {
+            alert("Change password option selected.");
+        }
+
+        function notifications() {
+            alert("Notification settings opened.");
+        }
+
+        function help() {
+            alert("Welcome to AI Bank Support!");
+        }</script>
+</body>
+</html>

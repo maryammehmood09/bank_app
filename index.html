@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI BANK - Logout</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e7f0f2;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #146d6d;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            margin-left: 25px;
+            line-height: 1;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.75;
+        }
+
+
+        /* LOGOUT SECTION */
+
+        .logout-container {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .logout-card {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            border: 1px solid #c6d5d7;
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+        }
+
+        .logout-icon {
+            width: 100px;
+            height: 100px;
+            margin: auto;
+            margin-bottom: 25px;
+
+            background: #dceff0;
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 48px;
+        }
+
+        .logout-card h1 {
+            color: #155b5e;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .logout-card p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 15px 28px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .cancel-btn {
+            background: #e5f0f1;
+            color: #155b5e;
+        }
+
+        .cancel-btn:hover {
+            background: #cfe4e5;
+        }
+
+        .logout-btn {
+            background: #146d6d;
+            color: white;
+        }
+
+        .logout-btn:hover {
+            background: #0f5b5b;
+            transform: translateY(-2px);
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .logout-card {
+                padding: 35px 25px;
+            }
+
+            .logout-card h1 {
+                font-size: 28px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo">🤖 AI BANK</div>
+
+        <nav>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="accounts.html">Accounts</a>
+                <a href="transfer.html">Transfer</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="profile.html">Profile</a>
+                <a href="index.html">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- LOGOUT CONTENT -->
+
+    <div class="logout-container">
+
+        <div class="logout-card">
+
+            <div class="logout-icon">
+                🔒
+            </div>
+
+
+            <h1>Ready to Logout?</h1>
+
+
+            <p>
+                Are you sure you want to logout from your AI BANK account?
+                You will need to sign in again to access your banking dashboard.
+            </p>
+
+
+            <div class="buttons">
+
+                <!-- CANCEL -->
+
+                <a href="dashboard.html" class="btn cancel-btn">
+                    ← Cancel
+                </a>
+
+
+                <!-- LOGOUT -->
+
+                <a href="login.html" class="btn logout-btn">
+                    Logout →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+<footer>
+    🤖 © 2026 AI Bank | Smart Banking for Everyone
+</footer>
+
+</body>
+</html>

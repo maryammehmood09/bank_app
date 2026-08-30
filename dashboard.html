@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Bank Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #e7f0f2;
+      color: #234f54;
+      padding-top: 70px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: #146d6d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 50px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      margin-right: auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      margin-left: 25px;
+      line-height: 1;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.75;
+    }
+
+    /* MAIN */
+    .container {
+      max-width: 1320px;
+      margin: auto;
+      padding: 45px 30px;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .heading h1 {
+      font-size: 48px;
+      color: #155b5e;
+      margin-bottom: 10px;
+    }
+
+    .heading p {
+      font-size: 21px;
+      color: #555;
+    }
+
+    /* WELCOME CARD */
+    .welcome-card {
+      background: linear-gradient(135deg, #176f70, #218080);
+      color: white;
+      border-radius: 25px;
+      padding: 35px 45px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .welcome-card h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .welcome-icon {
+      font-size: 70px;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid #c6d5d7;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .stat-card .icon {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .stat-card h3 {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card h2 {
+      font-size: 25px;
+      color: #14595d;
+    }
+
+    /* DASHBOARD GRID */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #c6d5d7;
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .card h2 {
+      font-size: 27px;
+      margin-bottom: 25px;
+      color: #155b5e;
+    }
+
+    /* TRANSACTIONS */
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #dce5e6;
+    }
+
+    .transaction:last-child {
+      border-bottom: none;
+    }
+
+    .transaction-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .transaction-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #dceff0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 21px;
+    }
+
+    .transaction h4 {
+      font-size: 17px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .transaction p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    .amount {
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .negative {
+      color: #d94c4c;
+    }
+
+    .positive {
+      color: #21805f;
+    }
+
+    /* QUICK ACTIONS */
+    .action {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #e5f0f1;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .action:hover {
+      background: #cfe4e5;
+      transform: translateY(-2px);
+    }
+
+    .action span {
+      font-size: 24px;
+    }
+
+    /* BALANCE */
+    .balance-card {
+      background: #176f70;
+      color: white;
+      border-radius: 22px;
+      padding: 32px;
+      margin-top: 30px;
+    }
+
+    .balance-card p {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .balance-card h1 {
+      font-size: 38px;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 18px 20px 30px;
+      color: #2d5a5d;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .heading h1 {
+        font-size: 35px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+<header>
+        <h1>🤖 AI BANK</h1>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="transfer.html">Transfer</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="profile.html">Profile</a>
+            <a href="logout.html">Logout</a>
+        </nav>
+    </header>
+
+  <div class="container">
+
+    <!-- HEADING -->
+    <div class="heading">
+      <h1>Dashboard</h1>
+      <p>Welcome back! Here's an overview of your banking activity.</p>
+    </div>
+
+
+    <!-- WELCOME -->
+    <div class="welcome-card">
+      <div>
+        <h2>Welcome back, Maryam👋</h2>
+        <p>Manage your money securely and easily with AI BANK.</p>
+      </div>
+
+      <div class="welcome-icon">🏦</div>
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+      <div class="stat-card">
+        <div class="icon">💰</div>
+        <h3>Available Balance</h3>
+        <h2>Rs. 85,000</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="icon">🏦</div>
+        <h3>Total Accounts</h3>
+        <h2>01</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="icon">📥</div>
+        <h3>This Month Income</h3>
+        <h2>Rs. 120,000</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="icon">📤</div>
+        <h3>This Month Expenses</h3>
+        <h2>Rs. 35,000</h2>
+      </div>
+
+    </div>
+
+
+    <!-- MAIN GRID -->
+    <div class="dashboard-grid">
+
+      <!-- RECENT TRANSACTIONS -->
+      <div class="card">
+
+        <h2>Recent Transactions</h2>
+
+        <div class="transaction">
+          <div class="transaction-left">
+            <div class="transaction-icon">🛒</div>
+            <div>
+              <h4>Online Shopping</h4>
+              <p>Today, 10:30 AM</p>
+            </div>
+          </div>
+
+          <div class="amount negative">- Rs. 4,500</div>
+        </div>
+
+
+        <div class="transaction">
+          <div class="transaction-left">
+            <div class="transaction-icon">💵</div>
+            <div>
+              <h4>Salary Deposit</h4>
+              <p>28 August 2026</p>
+            </div>
+          </div>
+
+          <div class="amount positive">+ Rs. 120,000</div>
+        </div>
+
+
+        <div class="transaction">
+          <div class="transaction-left">
+            <div class="transaction-icon">📱</div>
+            <div>
+              <h4>Mobile Bill Payment</h4>
+              <p>26 August 2026</p>
+            </div>
+          </div>
+
+          <div class="amount negative">- Rs. 2,500</div>
+        </div>
+
+
+        <div class="transaction">
+          <div class="transaction-left">
+            <div class="transaction-icon">🏠</div>
+            <div>
+              <h4>House Rent</h4>
+              <p>25 August 2026</p>
+            </div>
+          </div>
+
+          <div class="amount negative">- Rs. 28,000</div>
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+      <div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="card">
+
+          <h2>Quick Actions</h2>
+
+          <div class="action">
+            <span>💸</span>
+            Transfer Money
+          </div>
+
+          <div class="action">
+            <span>➕</span>
+            Add Beneficiary
+          </div>
+
+          <div class="action">
+            <span>📄</span>
+            Account Statement
+          </div>
+
+          <div class="action">
+            <span>🔒</span>
+            Security Settings
+          </div>
+
+        </div>
+
+
+        <!-- BALANCE -->
+        <div class="balance-card">
+          <p>Total Available Balance</p>
+          <h1>Rs. 85,000</h1>
+          <p style="margin-top: 20px;">Savings Account •••• 4582</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    🤖 © 2026 AI Bank | Smart Banking for Everyone
+  </footer>
+
+</body>
+</html>
